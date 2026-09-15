@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plataforma IA de análisis de ayudas sociales en España. Identifica prestaciones, subsidios y beneficios sociales adaptados a tu situación económica personal.">
+    <meta name="keywords" content="ayudas sociales España, IMV, prestaciones, subsidios, beneficios, asistencia económica, gobierno España">
+    <meta name="author" content="iaprest.tk - IA Prestaciones">
+    <meta property="og:title" content="iaprest - Plataforma de Ayudas Sociales con IA">
+    <meta property="og:description" content="Descubre todas las ayudas sociales disponibles según tu perfil. Análisis personalizado con IA.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://iaprest.tk">
+    <title>iaprest - Plataforma IA de Ayudas Sociales en España</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+        }
+        
+        nav a:hover {
+            text-decoration: underline;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: #ff6b35;
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: #e55a25;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .feature-card h3 {
+            color: #0066cc;
+            margin-bottom: 15px;
+        }
+        
+        .stats-section {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            margin: 40px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .stat-amount {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0066cc;
+        }
+        
+        .blog-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .blog-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .blog-card-content {
+            padding: 20px;
+        }
+        
+        .blog-card h3 {
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+        
+        .blog-card a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .blog-card a:hover {
+            text-decoration: underline;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+        
+        footer a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            nav {
+                flex-direction: column;
+            }
+            
+            nav a {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🤖 iaprest</div>
+            <div>
+                <a href="/">Inicio</a>
+                <a href="/contact.html">Contacto</a>
+                <a href="/privacy-policy.html">Privacidad</a>
+            </div>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <h1>Descubre Todas tus Ayudas Sociales</h1>
+        <p>Plataforma IA que analiza tu situación y te muestra las prestaciones y subsidios disponibles</p>
+        <a href="/contact.html" class="cta-button">Comenzar Análisis Gratuito</a>
+    </section>
+    
+    <div class="container">
+        <section class="features">
+            <div class="feature-card">
+                <h3>📊 Análisis Personalizado</h3>
+                <p>Nuestra IA analiza tu perfil económico y familiar para identificar todas las ayudas disponibles</p>
+            </div>
+            <div class="feature-card">
+                <h3>📋 Guía Paso a Paso</h3>
+                <p>Recibe instrucciones detalladas sobre cómo solicitar cada prestación social</p>
+            </div>
+            <div class="feature-card">
+                <h3>⚡ Respuesta Rápida</h3>
+                <p>Análisis inmediato sin esperas. Resultados personalizados en minutos</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔒 100% Confidencial</h3>
+                <p>Tus datos están protegidos con encriptación HTTPS. No compartimos información</p>
+            </div>
+        </section>
+        
+        <section class="stats-section">
+            <h2>Beneficios Disponibles en España</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-amount">€470+</div>
+                    <p>IMV Mensual</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-amount">€100-200</div>
+                    <p>Prestación Hijo</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-amount">€50-100</div>
+                    <p>Bono Social</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-amount">€100-500</div>
+                    <p>Ayudas Municipales</p>
+                </div>
+            </div>
+        </section>
+        
+        <h2 style="text-align: center; margin: 50px 0 30px;">Artículos de Interés</h2>
+        <section class="blog-preview">
+            <div class="blog-card">
+                <div class="blog-card-content">
+                    <h3>Guía Completa del IMV 2024</h3>
+                    <p>Todo sobre el Ingreso Mínimo Vital: requisitos, montos, documentación y proceso de solicitud.</p>
+                    <a href="/blog/imv-guia-completa.html">Leer más →</a>
+                </div>
+            </div>
+            <div class="blog-card">
+                <div class="blog-card-content">
+                    <h3>Prestación por Hijo a Cargo</h3>
+                    <p>Cómo solicitar hasta €200/mes si tienes menores a tu cargo.</p>
+                    <a href="/blog/prestacion-hijo.html">Leer más →</a>
+                </div>
+            </div>
+            <div class="blog-card">
+                <div class="blog-card-content">
+                    <h3>Bono Social Eléctrico</h3>
+                    <p>Descuentos del 25-40% en tu factura de luz, agua y gas.</p>
+                    <a href="/blog/bono-social-electrico.html">Leer más →</a>
+                </div>
+            </div>
+            <div class="blog-card">
+                <div class="blog-card-content">
+                    <h3>Ayudas para Mayores de 65</h3>
+                    <p>Programas de asistencia específicos para personas mayores.</p>
+                    <a href="/blog/prestaciones-mayores.html">Leer más →</a>
+                </div>
+            </div>
+            <div class="blog-card">
+                <div class="blog-card-content">
+                    <h3>Ayudas Municipales 2024</h3>
+                    <p>Programas de asistencia de tu municipio: ayudas de emergencia y asistencia alimentaria.</p>
+                    <a href="/blog/ayudas-municipales.html">Leer más →</a>
+                </div>
+            </div>
+            <div class="blog-card">
+                <div class="blog-card-content">
+                    <h3>Cómo Solicitar Ayudas</h3>
+                    <p>Guía paso a paso para tramitar cualquier prestación social en España.</p>
+                    <a href="/blog/guia-tramites.html">Leer más →</a>
+                </div>
+            </div>
+            <div class="blog-card">
+                <div class="blog-card-content">
+                    <h3>15 Errores que Rechazan tu Solicitud</h3>
+                    <p>Errores comunes al solicitar ayudas y cómo evitarlos para no ser rechazado.</p>
+                    <a href="/blog/errores-comunes.html">Leer más →</a>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <section class="hero" style="background: linear-gradient(135deg, #ff6b35 0%, #e55a25 100%); margin-top: 60px;">
+        <h2>¿Necesitas Ayuda Personalizada?</h2>
+        <p style="margin: 20px 0;">Nuestro equipo de expertos puede ayudarte a identificar todas tus opciones</p>
+        <a href="/contact.html" class="cta-button" style="background-color: #0066cc;">Contactar Ahora</a>
+    </section>
+    
+    <footer>
+        <p>&copy; 2024 iaprest.tk - Plataforma de Ayudas Sociales. Todos los derechos reservados.</p>
+        <p style="margin-top: 10px;">
+            <a href="/privacy-policy.html">Política de Privacidad</a> |
+            <a href="/contact.html">Contacto</a>
+        </p>
+    </footer>
+    
+    <script>
+        // Analytics placeholder for Google Analytics
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</body>
+</html>

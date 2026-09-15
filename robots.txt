@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /*.php$
+Crawl-delay: 1
+Sitemap: https://iaprest.tk/sitemap.xml
